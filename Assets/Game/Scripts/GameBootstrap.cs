@@ -8,5 +8,6 @@ public class GameBootstrap : ClientServerBootstrap
     {
         AutoConnectPort = 7979;
         return base.Initialize(defaultWorldName);
+        //return false;
     }
 }

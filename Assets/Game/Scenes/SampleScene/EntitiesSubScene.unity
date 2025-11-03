@@ -273,6 +273,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerPrefabGameObject: {fileID: 8452342406738582437, guid: ed1bbcea6821b5d9bb599ceed827e43e, type: 3}
+  bulletPrefabGameObject: {fileID: 356654939735493738, guid: 6109dca9f8815e15f93508dbd647f2c1, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

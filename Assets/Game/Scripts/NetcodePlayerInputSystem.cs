@@ -17,7 +17,12 @@ partial struct NetcodePlayerInputSystem : ISystem
     //[BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
-        foreach(RefRW<NetcodePlayerInput> netcodePlayerInput in SystemAPI.Query<RefRW<NetcodePlayerInput>>().WithAll<GhostOwnerIsLocal>())
+        foreach((
+            RefRW<NetcodePlayerInput> netcodePlayerInput,
+            RefRW<MyValue> myValue) 
+            in SystemAPI.Query<
+                RefRW<NetcodePlayerInput>,
+                RefRW<MyValue>>().WithAll<GhostOwnerIsLocal>())
         {
             float2 inputVector = new float2();
 
@@ -39,6 +44,16 @@ partial struct NetcodePlayerInputSystem : ISystem
             }
 
             netcodePlayerInput.ValueRW.inputVector = inputVector;
+
+            if (Input.GetKeyDown(KeyCode.U))
+            {
+                Debug.Log("Shoot!");
+                netcodePlayerInput.ValueRW.shoot.Set();
+            }
+            else
+            {
+                netcodePlayerInput.ValueRW.shoot = default;
+            }
         }
     }
 
